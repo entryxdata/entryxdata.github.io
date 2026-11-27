@@ -78,6 +78,7 @@ tbody tr.hit{background:#2b2622;box-shadow:inset 3px 0 0 var(--orange)}
 .caption{padding:12px 18px;font-size:.84rem;color:#8f97a4;background:var(--panel-2);border-top:1px solid #22262d}
 
 section{padding:96px 0}
+#privacy{padding:72px 0}
 h2{font-size:clamp(1.7rem,3.2vw,2.3rem);line-height:1.15;letter-spacing:-.02em;font-weight:760;margin-bottom:12px}
 .sub{color:var(--muted);max-width:36em;margin-bottom:44px}
 .alt{background:var(--paper)}
@@ -101,10 +102,7 @@ h2{font-size:clamp(1.7rem,3.2vw,2.3rem);line-height:1.15;letter-spacing:-.02em;f
 .step p{color:var(--muted)}
 
 /* privacy */
-.note{display:grid;grid-template-columns:1fr 1.5fr;gap:56px;align-items:start}
-.note h2{margin-bottom:22px}
-.note .btn{font-size:.97rem;padding:12px 22px}
-.statement{border-left:4px solid var(--orange);padding:4px 0 4px 28px;font-size:1.14rem;line-height:1.65}
+.statement{max-width:44em;border-left:4px solid var(--orange);padding:4px 0 4px 28px;font-size:1.14rem;line-height:1.65}
 .statement p + p{margin-top:18px}
 
 /* contact */
@@ -131,7 +129,6 @@ footer .brand svg{width:24px;height:24px}
   .step::before{position:absolute;left:0;top:0}
   .step::after{display:none}
   .step h3{margin-top:0}
-  .note{grid-template-columns:1fr;gap:26px}
   section{padding:64px 0}
 }
 @media (prefers-reduced-motion:reduce){
@@ -228,11 +225,7 @@ footer .brand svg{width:24px;height:24px}
 </section>
 
 <section id="privacy">
-  <div class="wrap note">
-    <div>
-      <h2>Accuracy and privacy</h2>
-      <a class="btn" href="mailto:kareemkobaby18@gmail.com?subject=Correction%20or%20removal%20request">Request a correction</a>
-    </div>
+  <div class="wrap">
     <div class="statement">
       <p>We do our best to keep every record correct, but we cannot guarantee that every detail is complete or current.</p>
       <p>If you find your own information in our records and want it corrected or removed, email us and we will review your request.</p>
