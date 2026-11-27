@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entryx | Contact Data Research</title>
+<meta name="description" content="Entryx collects and organizes contact records (names, addresses and phone numbers) and works to keep them as accurate as possible.">
+<meta name="theme-color" content="#20232a">
+<meta property="og:title" content="Entryx | Contact Data Research">
+<meta property="og:description" content="Names, addresses and phone numbers, collected and organized into clean, searchable records.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg%3E%3Crect x='0' y='0' width='30' height='30' rx='8' fill='%23f27822'/%3E%3Crect x='35' y='0' width='30' height='30' rx='8' fill='%23e1e4e9'/%3E%3Crect x='70' y='0' width='30' height='30' rx='8' fill='%23f27822'/%3E%3Crect x='0' y='35' width='30' height='30' rx='8' fill='%23e1e4e9'/%3E%3Crect x='35' y='35' width='30' height='30' rx='8' fill='%23262930'/%3E%3Crect x='70' y='35' width='30' height='30' rx='8' fill='%23e1e4e9'/%3E%3Crect x='0' y='70' width='30' height='30' rx='8' fill='%23f27822'/%3E%3Crect x='35' y='70' width='30' height='30' rx='8' fill='%23e1e4e9'/%3E%3Crect x='70' y='70' width='30' height='30' rx='8' fill='%23f27822'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#262930; --night:#20232a; --panel:#171a20; --panel-2:#1c2026;
+  --orange:#f27822; --orange-dark:#d9660f; --gray:#e1e4e9; --paper:#f2f4f7;
+  --line:#dfe3ea; --muted:#5d636d; --focus:#f6a15d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font:17px/1.65 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:var(--ink);padding:10px 16px;border-radius:6px;z-index:20}
+.skip:focus{left:12px}
+h1,h2,h3{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+
+/* logo: the 3x3 grid mark + wordmark */
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;--edge:#e1e4e9;--center:#262930}
+.brand svg{width:30px;height:30px;flex:none}
+.brand .c{fill:#f27822}.brand .e{fill:var(--edge)}.brand .m{fill:var(--center)}
+.word{font-weight:800;font-size:1.45rem;letter-spacing:-.025em;line-height:1}
+.word b{color:var(--orange);font-weight:800}
+.on-dark{--edge:#4a4f59;--center:#e1e4e9}
+.on-dark .word{color:#fff}
+
+/* navigation */
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px}
+.links{display:flex;align-items:center;gap:30px}
+.links a{color:var(--muted);text-decoration:none;font-size:.96rem;font-weight:500}
+.links a:hover{color:var(--ink)}
+.links a.nav-cta{color:#fff;background:var(--ink);padding:9px 18px;border-radius:8px;font-weight:600}
+.links a.nav-cta:hover{background:#3a3f4a}
+
+/* buttons: dark text on orange keeps the contrast readable */
+.btn{display:inline-block;background:var(--orange);color:#1b1d22;padding:14px 28px;border-radius:9px;font-weight:700;text-decoration:none;transition:background .15s}
+.btn:hover{background:#ff8a37}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35);font-weight:600}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+.btn.light{background:#fff}
+.btn.light:hover{background:var(--gray)}
+
+/* hero */
+header{background:var(--night);color:#fff;padding:92px 0 0;position:relative;overflow:hidden}
+header::before{content:"";position:absolute;inset:0;background:radial-gradient(800px 380px at 92% -12%,rgba(242,120,34,.20),transparent 70%);pointer-events:none}
+header .wrap{position:relative}
+h1{font-size:clamp(2.3rem,5vw,3.7rem);line-height:1.06;letter-spacing:-.03em;font-weight:780;max-width:14em}
+.lead{max-width:34em;margin:22px 0 34px;color:#c9ced8;font-size:1.14rem}
+.actions{display:flex;flex-wrap:wrap;gap:14px}
+
+/* record sheet: the table is the hero */
+.sheet{margin-top:68px;border:1px solid #2f343d;border-bottom:0;border-radius:14px 14px 0 0;background:var(--panel);overflow:hidden;box-shadow:0 -20px 60px rgba(0,0,0,.28)}
+.bar{display:flex;align-items:center;gap:8px;height:42px;padding:0 18px;background:var(--panel-2);border-bottom:1px solid #292e36;font-size:.84rem;color:#98a0ad}
+.bar i{width:11px;height:11px;border-radius:50%;background:#3a3f49}
+.bar span{margin-left:10px}
+.scroll{overflow-x:auto}
+table{width:100%;min-width:900px;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{height:46px;padding:0 12px 0 14px;text-align:left;font-weight:600;font-size:.86rem;color:var(--orange);background:var(--panel-2);border-bottom:1px solid #292e36;white-space:nowrap}
+td{height:54px;padding:0 12px 0 14px;color:#d6dae2;border-top:1px solid #22262d;white-space:nowrap}
+td:first-child{font-weight:600;color:#fff}
+td.none{color:#4b515c}
+tbody tr{background:var(--panel);animation:pick 1s ease both;animation-delay:calc(var(--i) * .32s + .5s)}
+tbody tr:nth-child(even){background:#1a1d23}
+tbody tr.hit{background:#2b2622;box-shadow:inset 3px 0 0 var(--orange)}
+@keyframes pick{from{background:#4a3322}to{background:transparent}}
+.caption{padding:12px 18px;font-size:.84rem;color:#8f97a4;background:var(--panel-2);border-top:1px solid #22262d}
+
+section{padding:96px 0}
+h2{font-size:clamp(1.7rem,3.2vw,2.3rem);line-height:1.15;letter-spacing:-.02em;font-weight:760;margin-bottom:12px}
+.sub{color:var(--muted);max-width:36em;margin-bottom:44px}
+.alt{background:var(--paper)}
+
+/* what we collect: each row names the columns it fills in the sheet */
+.fields{border-bottom:1px solid var(--line)}
+.field{display:grid;grid-template-columns:230px 1fr 1.1fr;gap:32px;align-items:start;padding:28px 0;border-top:1px solid var(--line)}
+.field h3{font-size:1.22rem;letter-spacing:-.01em}
+.field p{color:var(--muted)}
+.cols{display:flex;flex-wrap:wrap;gap:8px}
+.cols span{font-size:.85rem;font-weight:600;color:var(--ink);background:var(--gray);padding:3px 11px;border-radius:6px;border-bottom:2px solid var(--orange)}
+
+/* accuracy: a real sequence */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);counter-reset:s}
+.step{position:relative;padding:0 36px 0 0}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--ink);color:#fff;font-weight:700;font-size:1.1rem;position:relative;z-index:1}
+.step:last-child::before{background:var(--orange);color:#1b1d22}
+.step::after{content:"";position:absolute;top:21px;left:44px;right:0;height:2px;background:var(--line)}
+.step:last-child::after{display:none}
+.step h3{font-size:1.25rem;margin:22px 0 8px;letter-spacing:-.01em}
+.step p{color:var(--muted)}
+
+/* privacy */
+.note{display:grid;grid-template-columns:1fr 1.5fr;gap:56px;align-items:start}
+.note h2{margin-bottom:22px}
+.note .btn{font-size:.97rem;padding:12px 22px}
+.statement{border-left:4px solid var(--orange);padding:4px 0 4px 28px;font-size:1.14rem;line-height:1.65}
+.statement p + p{margin-top:18px}
+
+/* contact */
+#contact{background:var(--night);color:#fff}
+#contact .wrap{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+#contact h2{margin-bottom:8px}
+#contact p{color:#c9ced8}
+
+footer{background:#181b20;color:#98a0ad;padding:34px 0;font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+footer .brand .word{font-size:1.2rem}
+footer .brand svg{width:24px;height:24px}
+.fmeta{display:flex;flex-direction:column;gap:2px}
+.flinks{display:flex;gap:24px}
+.flinks a{text-decoration:none}
+.flinks a:hover{color:#fff}
+
+@media (max-width:860px){
+  header{padding-top:60px}
+  .links a:not(.nav-cta){display:none}
+  .field{grid-template-columns:1fr;gap:10px}
+  .steps{grid-template-columns:1fr;gap:34px}
+  .step{padding:0 0 0 62px}
+  .step::before{position:absolute;left:0;top:0}
+  .step::after{display:none}
+  .step h3{margin-top:0}
+  .note{grid-template-columns:1fr;gap:26px}
+  section{padding:64px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn{transition:none}
+  tbody tr{animation:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#services">Skip to content</a>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Entryx home">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><rect class="c" x="0" y="0" width="30" height="30" rx="8"/><rect class="e" x="35" y="0" width="30" height="30" rx="8"/><rect class="c" x="70" y="0" width="30" height="30" rx="8"/><rect class="e" x="0" y="35" width="30" height="30" rx="8"/><rect class="m" x="35" y="35" width="30" height="30" rx="8"/><rect class="e" x="70" y="35" width="30" height="30" rx="8"/><rect class="c" x="0" y="70" width="30" height="30" rx="8"/><rect class="e" x="35" y="70" width="30" height="30" rx="8"/><rect class="c" x="70" y="70" width="30" height="30" rx="8"/></svg>
+      <span class="word">Entry<b>x</b></span>
+    </a>
+    <div class="links">
+      <a href="#services">What we collect</a>
+      <a href="#accuracy">Accuracy</a>
+      <a href="#privacy">Privacy</a>
+      <a class="nav-cta" href="#contact">Contact us</a>
+    </div>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="wrap">
+    <h1>Contact data, collected and organized for you</h1>
+    <p class="lead">We gather names, addresses and phone numbers into clean, searchable records, and we work to keep every record as accurate as we can.</p>
+    <div class="actions">
+      <a class="btn" href="#contact">Contact us</a>
+      <a class="btn ghost" href="#accuracy">How we keep it accurate</a>
+    </div>
+
+    <div class="sheet">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Results</span></div>
+      <div class="scroll">
+        <table>
+          <caption style="position:absolute;left:-999px">Sample results table with fictional data</caption>
+          <thead>
+            <tr><th>First name</th><th>Last name</th><th>Age</th><th>Street</th><th>City</th><th>Zip</th><th>1st phone</th><th>2nd phone</th><th>3rd phone</th></tr>
+          </thead>
+          <tbody>
+            <tr style="--i:0"><td>Jordan</td><td>Reyes</td><td>41</td><td>128 Maple Ave</td><td>Springfield</td><td>62704</td><td>(555) 010-0142</td><td>(555) 010-0187</td><td class="none">&ndash;</td></tr>
+            <tr style="--i:1" class="hit"><td>Priya</td><td>Nair</td><td>36</td><td>2210 Harbor St</td><td>Dayton</td><td>45402</td><td>(555) 010-0233</td><td class="none">&ndash;</td><td class="none">&ndash;</td></tr>
+            <tr style="--i:2"><td>Marcus</td><td>Webb</td><td>58</td><td>77 Linden Ct</td><td>Raleigh</td><td>27601</td><td>(555) 010-0319</td><td>(555) 010-0354</td><td>(555) 010-0361</td></tr>
+            <tr style="--i:3" class="hit"><td>Elena</td><td>Park</td><td>29</td><td>905 Orchard Ln</td><td>Tucson</td><td>85701</td><td>(555) 010-0478</td><td>(555) 010-0491</td><td class="none">&ndash;</td></tr>
+            <tr style="--i:4"><td>Samuel</td><td>Ortiz</td><td>63</td><td>14 Birch Rd</td><td>Albany</td><td>12207</td><td>(555) 010-0562</td><td class="none">&ndash;</td><td class="none">&ndash;</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="caption">Sample layout with fictional data.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="services">
+  <div class="wrap">
+    <h2>What we collect</h2>
+    <p class="sub">Every record is organized into the same columns, so results are easy to scan and compare.</p>
+    <div class="fields">
+      <div class="field">
+        <h3>Names and age</h3>
+        <p>First and last name, plus age where it is available.</p>
+        <div class="cols"><span>First name</span><span>Last name</span><span>Age</span></div>
+      </div>
+      <div class="field">
+        <h3>Addresses</h3>
+        <p>Street, city and zip code, with past addresses when we find them.</p>
+        <div class="cols"><span>Street</span><span>City</span><span>Zip</span></div>
+      </div>
+      <div class="field">
+        <h3>Phone numbers</h3>
+        <p>Up to three phone numbers per record, listed in order of how likely they are to be current.</p>
+        <div class="cols"><span>1st phone</span><span>2nd phone</span><span>3rd phone</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="accuracy" class="alt">
+  <div class="wrap">
+    <h2>How we keep records accurate</h2>
+    <p class="sub">Each record goes through the same three steps.</p>
+    <div class="steps">
+      <div class="step"><h3>Collect</h3><p>We gather each record from several sources, not just one.</p></div>
+      <div class="step"><h3>Check</h3><p>We compare sources, remove duplicates and fix formatting, such as zip codes and phone numbers.</p></div>
+      <div class="step"><h3>Correct</h3><p>When someone reports a mistake, we review it and fix or remove the record.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="privacy">
+  <div class="wrap note">
+    <div>
+      <h2>Accuracy and privacy</h2>
+      <a class="btn" href="mailto:kareemkobaby18@gmail.com?subject=Correction%20or%20removal%20request">Request a correction</a>
+    </div>
+    <div class="statement">
+      <p>We do our best to keep every record correct, but we cannot guarantee that every detail is complete or current.</p>
+      <p>If you find your own information in our records and want it corrected or removed, email us and we will review your request.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div><h2>Contact us</h2><p>Tell us what data you need, or ask us a question.</p></div>
+    <a class="btn light" href="mailto:kareemkobaby18@gmail.com">Email us</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fmeta">
+      <a class="brand on-dark" href="#top" aria-label="Entryx home">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><rect class="c" x="0" y="0" width="30" height="30" rx="8"/><rect class="e" x="35" y="0" width="30" height="30" rx="8"/><rect class="c" x="70" y="0" width="30" height="30" rx="8"/><rect class="e" x="0" y="35" width="30" height="30" rx="8"/><rect class="m" x="35" y="35" width="30" height="30" rx="8"/><rect class="e" x="70" y="35" width="30" height="30" rx="8"/><rect class="c" x="0" y="70" width="30" height="30" rx="8"/><rect class="e" x="35" y="70" width="30" height="30" rx="8"/><rect class="c" x="70" y="70" width="30" height="30" rx="8"/></svg>
+        <span class="word">Entry<b>x</b></span>
+      </a>
+      <span>&copy; 2026 Entryx. Data entry and lead lists.</span>
+    </div>
+    <div class="flinks"><a href="#privacy">Privacy</a><a href="mailto:kareemkobaby18@gmail.com">Contact</a></div>
+  </div>
+</footer>
+</body>
+</html>
