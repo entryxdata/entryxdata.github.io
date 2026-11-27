@@ -107,7 +107,18 @@ h2{font-size:clamp(1.7rem,3.2vw,2.3rem);line-height:1.15;letter-spacing:-.02em;f
 
 /* contact */
 #contact{background:var(--night);color:#fff}
-#contact .wrap{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:start}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f{margin-bottom:16px}
+.f label{display:block;font-size:.92rem;font-weight:600;color:#e6e9ee;margin-bottom:6px}
+.f input,.f textarea{width:100%;font:inherit;font-size:1rem;color:#fff;background:#171a20;border:1px solid #444a55;border-radius:8px;padding:12px 14px}
+.f textarea{resize:vertical;min-height:120px}
+.f input:focus,.f textarea:focus{border-color:var(--orange);outline:2px solid rgba(242,120,34,.35);outline-offset:0}
+form .btn{border:0;cursor:pointer;font-size:1rem;font-family:inherit}
+form .btn:disabled{opacity:.6;cursor:wait}
+.status{margin-top:14px;min-height:1.5em;font-size:.97rem;color:#c9ced8}
+.status.ok{color:#7fd9a0}
+.status.err{color:#ffb4a2}
 #contact h2{margin-bottom:8px}
 #contact p{color:#c9ced8}
 
@@ -130,6 +141,8 @@ footer .brand svg{width:24px;height:24px}
   .step::after{display:none}
   .step h3{margin-top:0}
   section{padding:64px 0}
+  .contact-grid{grid-template-columns:1fr;gap:28px}
+  .two{grid-template-columns:1fr;gap:0}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -150,7 +163,6 @@ footer .brand svg{width:24px;height:24px}
     <div class="links">
       <a href="#services">What we collect</a>
       <a href="#accuracy">Accuracy</a>
-      <a href="#privacy">Privacy</a>
       <a class="nav-cta" href="#contact">Contact us</a>
     </div>
   </div>
@@ -234,9 +246,24 @@ footer .brand svg{width:24px;height:24px}
 </section>
 
 <section id="contact">
-  <div class="wrap">
-    <div><h2>Contact us</h2><p>Tell us what data you need, or ask us a question.</p></div>
-    <a class="btn light" href="mailto:kareemkobaby18@gmail.com">Email us</a>
+  <div class="wrap contact-grid">
+    <div>
+      <h2>Contact us</h2>
+      <p>Tell us what data you need, or ask us a question. We will reply by email.</p>
+    </div>
+    <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY">
+      <input type="hidden" name="subject" value="New message from the Entryx website">
+      <input type="hidden" name="from_name" value="Entryx website">
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
+      <div class="two">
+        <div class="f"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+        <div class="f"><label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+      </div>
+      <div class="f"><label for="f-msg">What data do you need?</label><textarea id="f-msg" name="message" rows="5" required></textarea></div>
+      <button class="btn" type="submit" id="send">Send message</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </form>
   </div>
 </section>
 </main>
@@ -250,8 +277,39 @@ footer .brand svg{width:24px;height:24px}
       </a>
       <span>&copy; 2026 Entryx. Data entry and lead lists.</span>
     </div>
-    <div class="flinks"><a href="#privacy">Privacy</a><a href="mailto:kareemkobaby18@gmail.com">Contact</a></div>
+    <div class="flinks"><a href="#contact">Contact</a></div>
   </div>
 </footer>
+<script>
+(function () {
+  var form = document.getElementById('contact-form');
+  var button = document.getElementById('send');
+  var status = document.getElementById('status');
+  if (!form) return;
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    status.className = 'status';
+    status.textContent = '';
+    button.disabled = true;
+    button.textContent = 'Sending...';
+    fetch(form.action, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form) })
+      .then(function (response) { return response.json(); })
+      .then(function (data) {
+        if (!data.success) throw new Error('not sent');
+        form.reset();
+        status.className = 'status ok';
+        status.textContent = 'Thank you. Your message was sent and we will reply by email.';
+      })
+      .catch(function () {
+        status.className = 'status err';
+        status.textContent = 'Your message could not be sent. Please check your details and try again.';
+      })
+      .then(function () {
+        button.disabled = false;
+        button.textContent = 'Send message';
+      });
+  });
+})();
+</script>
 </body>
 </html>
