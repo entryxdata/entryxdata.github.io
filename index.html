@@ -16,6 +16,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://entryxdata.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg%3E%3Crect x='0' y='0' width='30' height='30' rx='8' fill='%23f27822'/%3E%3Crect x='35' y='0' width='30' height='30' rx='8' fill='%23e1e4e9'/%3E%3Crect x='70' y='0' width='30' height='30' rx='8' fill='%23f27822'/%3E%3Crect x='0' y='35' width='30' height='30' rx='8' fill='%23e1e4e9'/%3E%3Crect x='35' y='35' width='30' height='30' rx='8' fill='%23262930'/%3E%3Crect x='70' y='35' width='30' height='30' rx='8' fill='%23e1e4e9'/%3E%3Crect x='0' y='70' width='30' height='30' rx='8' fill='%23f27822'/%3E%3Crect x='35' y='70' width='30' height='30' rx='8' fill='%23e1e4e9'/%3E%3Crect x='70' y='70' width='30' height='30' rx='8' fill='%23f27822'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#262930; --night:#20232a; --panel:#171a20; --panel-2:#1c2026;
@@ -149,6 +152,58 @@ footer .brand svg{width:24px;height:24px}
   .btn{transition:none}
   tbody tr{animation:none}
 }
+
+/* ---- visual polish ---- */
+body{font-family:"Inter","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+h1,h2,h3,.word{font-family:"Plus Jakarta Sans","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif}
+header::before{background:radial-gradient(900px 420px at 90% -10%,rgba(242,120,34,.30),transparent 70%),radial-gradient(600px 300px at 0% 100%,rgba(242,120,34,.10),transparent 70%)}
+header::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse 80% 70% at 75% 0%,#000,transparent 75%);mask-image:radial-gradient(ellipse 80% 70% at 75% 0%,#000,transparent 75%)}
+header .wrap{z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#f6b27d;padding:7px 14px;border:1px solid rgba(242,120,34,.35);background:rgba(242,120,34,.08);border-radius:999px;margin-bottom:24px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(242,120,34,.2)}
+h1{font-weight:800;letter-spacing:-.035em}
+.grad{background:linear-gradient(90deg,#f27822,#ffb067);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats{display:flex;flex-wrap:wrap;gap:14px 44px;list-style:none;margin-top:46px}
+.stats li{display:flex;flex-direction:column;gap:2px}
+.stats b{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:2.1rem;line-height:1;font-weight:800;color:#fff}
+.stats span{font-size:.9rem;color:#98a0ad}
+.sheet{margin-top:56px}
+.btn{background:linear-gradient(135deg,#f58a3e,#f27822);box-shadow:0 6px 18px rgba(242,120,34,.28);transition:transform .15s,box-shadow .15s,filter .15s}
+.btn:hover{background:linear-gradient(135deg,#ff9a52,#f78030);transform:translateY(-2px);box-shadow:0 10px 24px rgba(242,120,34,.38)}
+.btn.ghost{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+.btn.ghost:hover{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+h2{font-weight:800;letter-spacing:-.03em}
+.alt{background:linear-gradient(180deg,#f5f6f9,#eceff4)}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;border:0}
+.field{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:30px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 1px 2px rgba(20,24,32,.04)}
+.field .cols{margin-top:6px}
+.ico{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;color:var(--orange-dark);background:linear-gradient(135deg,rgba(242,120,34,.18),rgba(242,120,34,.06));margin-bottom:6px}
+.ico svg{width:26px;height:26px}
+.field.reveal{transition:opacity .6s ease,transform .6s ease,box-shadow .25s,border-color .25s}
+.field.reveal.in:hover{transform:translateY(-5px);border-color:#f3c9a6;box-shadow:0 18px 40px rgba(20,24,32,.10)}
+.step::before{box-shadow:0 6px 16px rgba(20,24,32,.18)}
+.step:last-child::before{box-shadow:0 6px 16px rgba(242,120,34,.35)}
+.statement{font-family:"Plus Jakarta Sans","Inter",system-ui,sans-serif;font-weight:600}
+#contact{background:radial-gradient(700px 360px at 100% 0%,rgba(242,120,34,.16),transparent 70%),var(--night)}
+#contact form{padding:30px;border:1px solid #30353f;border-radius:18px;background:rgba(255,255,255,.03)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.eyebrow,header h1,.lead,.actions,.stats{animation:up .7s ease both}
+header h1{animation-delay:.08s}.lead{animation-delay:.16s}.actions{animation-delay:.24s}.stats{animation-delay:.32s}
+.links a:not(.nav-cta){position:relative}
+.links a.active{color:var(--ink)}
+.links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:2px;border-radius:2px;background:var(--orange)}
+@media (max-width:860px){
+  .fields{grid-template-columns:1fr}
+  .stats{gap:14px 30px}
+  #contact form{padding:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .eyebrow,header h1,.lead,.actions,.stats{animation:none}
+  .btn:hover{transform:none}
+}
 </style>
 </head>
 <body>
@@ -171,12 +226,18 @@ footer .brand svg{width:24px;height:24px}
 
 <header id="top">
   <div class="wrap">
-    <h1>Contact data, collected and organized for you</h1>
+    <p class="eyebrow"><i></i>Contact data research</p>
+    <h1>Contact data, collected and <span class="grad">organized</span> for you</h1>
     <p class="lead">We gather names, addresses and phone numbers into clean, searchable records, and we work to keep every record as accurate as we can.</p>
     <div class="actions">
       <a class="btn" href="#contact">Contact us</a>
       <a class="btn ghost" href="#accuracy">How we keep it accurate</a>
     </div>
+    <ul class="stats">
+      <li><b>9</b><span>columns in every record</span></li>
+      <li><b>3</b><span>phone numbers per record</span></li>
+      <li><b>3</b><span>steps in our accuracy check</span></li>
+    </ul>
 
     <div class="sheet">
       <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Results</span></div>
@@ -207,16 +268,19 @@ footer .brand svg{width:24px;height:24px}
     <p class="sub">Every record is organized into the same columns, so results are easy to scan and compare.</p>
     <div class="fields">
       <div class="field">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></div>
         <h3>Names and age</h3>
         <p>First and last name, plus age where it is available.</p>
         <div class="cols"><span>First name</span><span>Last name</span><span>Age</span></div>
       </div>
       <div class="field">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
         <h3>Addresses</h3>
         <p>Street, city and zip code, with past addresses when we find them.</p>
         <div class="cols"><span>Street</span><span>City</span><span>Zip</span></div>
       </div>
       <div class="field">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div>
         <h3>Phone numbers</h3>
         <p>Up to three phone numbers per record, listed in order of how likely they are to be current.</p>
         <div class="cols"><span>1st phone</span><span>2nd phone</span><span>3rd phone</span></div>
@@ -347,6 +411,53 @@ footer .brand svg{width:24px;height:24px}
         button.textContent = 'Send message';
       });
   });
+})();
+</script>
+<script>
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var els = document.querySelectorAll('section h2, .sub, .field, .step, .statement, .contact-grid > *');
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var el = e.target;
+      clearTimeout(el._t);
+      if (e.isIntersecting) {
+        el.style.transitionDelay = el._d;
+        el.classList.add('in');
+        el._t = setTimeout(function () { el.style.transitionDelay = ''; }, 1000);
+      } else {
+        el.style.transitionDelay = '';
+        el.classList.remove('in');
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(function (el) {
+    var i = Array.prototype.indexOf.call(el.parentNode.children, el);
+    el._d = (i % 4) * 80 + 'ms';
+    el.classList.add('reveal');
+    io.observe(el);
+  });
+})();
+</script>
+<script>
+(function () {
+  var ids = ['services', 'how', 'accuracy', 'privacy', 'contact'];
+  var secs = ids.map(function (id) { return document.getElementById(id); });
+  var links = {};
+  document.querySelectorAll('.links a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var current = null;
+    secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= 140) current = ids[i]; });
+    Object.keys(links).forEach(function (id) {
+      var on = id === current && id !== 'contact';
+      links[id].classList.toggle('active', on);
+      if (on) links[id].setAttribute('aria-current', 'true'); else links[id].removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
 })();
 </script>
 <script src="https://web3forms.com/client/script.js" async defer></script>
