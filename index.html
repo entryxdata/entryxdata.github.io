@@ -272,6 +272,19 @@ footer .brand svg{width:24px;height:24px}
 </footer>
 <script>
 (function () {
+  // smooth scroll to sections without adding #hash to the address bar
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href').slice(1);
+      var target = id === 'top' ? document.body : document.getElementById(id);
+      if (!target) return;
+      e.preventDefault();
+      if (id === 'top') { window.scrollTo({ top: 0 }); } else { target.scrollIntoView(); }
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    });
+  });
+})();
+(function () {
   var form = document.getElementById('contact-form');
   var button = document.getElementById('send');
   var status = document.getElementById('status');
