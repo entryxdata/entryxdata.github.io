@@ -26,7 +26,6 @@ a{color:inherit}
 .skip:focus{left:12px}
 h1,h2,h3{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
 
-/* logo: the 3x3 grid mark + wordmark */
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;--edge:#e1e4e9;--center:#262930}
 .brand svg{width:30px;height:30px;flex:none}
 .brand .c{fill:#f27822}.brand .e{fill:var(--edge)}.brand .m{fill:var(--center)}
@@ -35,7 +34,6 @@ h1,h2,h3{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-sys
 .on-dark{--edge:#4a4f59;--center:#e1e4e9}
 .on-dark .word{color:#fff}
 
-/* navigation */
 nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px}
 .links{display:flex;align-items:center;gap:30px}
@@ -44,7 +42,6 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px
 .links a.nav-cta{color:#fff;background:var(--ink);padding:9px 18px;border-radius:8px;font-weight:600}
 .links a.nav-cta:hover{background:#3a3f4a}
 
-/* buttons: dark text on orange keeps the contrast readable */
 .btn{display:inline-block;background:var(--orange);color:#1b1d22;padding:14px 28px;border-radius:9px;font-weight:700;text-decoration:none;transition:background .15s}
 .btn:hover{background:#ff8a37}
 .btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35);font-weight:600}
@@ -52,7 +49,6 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px
 .btn.light{background:#fff}
 .btn.light:hover{background:var(--gray)}
 
-/* hero */
 header{background:var(--night);color:#fff;padding:92px 0 0;position:relative;overflow:hidden}
 header::before{content:"";position:absolute;inset:0;background:radial-gradient(800px 380px at 92% -12%,rgba(242,120,34,.20),transparent 70%);pointer-events:none}
 header .wrap{position:relative}
@@ -60,7 +56,6 @@ h1{font-size:clamp(2.3rem,5vw,3.7rem);line-height:1.06;letter-spacing:-.03em;fon
 .lead{max-width:34em;margin:22px 0 34px;color:#c9ced8;font-size:1.14rem}
 .actions{display:flex;flex-wrap:wrap;gap:14px}
 
-/* record sheet: the table is the hero */
 .sheet{margin-top:68px;border:1px solid #2f343d;border-bottom:0;border-radius:14px 14px 0 0;background:var(--panel);overflow:hidden;box-shadow:0 -20px 60px rgba(0,0,0,.28)}
 .bar{display:flex;align-items:center;gap:8px;height:42px;padding:0 18px;background:var(--panel-2);border-bottom:1px solid #292e36;font-size:.84rem;color:#98a0ad}
 .bar i{width:11px;height:11px;border-radius:50%;background:#3a3f49}
@@ -83,7 +78,6 @@ h2{font-size:clamp(1.7rem,3.2vw,2.3rem);line-height:1.15;letter-spacing:-.02em;f
 .sub{color:var(--muted);max-width:36em;margin-bottom:44px}
 .alt{background:var(--paper)}
 
-/* what we collect: each row names the columns it fills in the sheet */
 .fields{border-bottom:1px solid var(--line)}
 .field{display:grid;grid-template-columns:230px 1fr 1.1fr;gap:32px;align-items:start;padding:28px 0;border-top:1px solid var(--line)}
 .field h3{font-size:1.22rem;letter-spacing:-.01em}
@@ -91,7 +85,6 @@ h2{font-size:clamp(1.7rem,3.2vw,2.3rem);line-height:1.15;letter-spacing:-.02em;f
 .cols{display:flex;flex-wrap:wrap;gap:8px}
 .cols span{font-size:.85rem;font-weight:600;color:var(--ink);background:var(--gray);padding:3px 11px;border-radius:6px;border-bottom:2px solid var(--orange)}
 
-/* accuracy: a real sequence */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);counter-reset:s}
 .step{position:relative;padding:0 36px 0 0}
 .step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--ink);color:#fff;font-weight:700;font-size:1.1rem;position:relative;z-index:1}
@@ -101,11 +94,9 @@ h2{font-size:clamp(1.7rem,3.2vw,2.3rem);line-height:1.15;letter-spacing:-.02em;f
 .step h3{font-size:1.25rem;margin:22px 0 8px;letter-spacing:-.01em}
 .step p{color:var(--muted)}
 
-/* privacy */
 .statement{max-width:44em;border-left:4px solid var(--orange);padding:4px 0 4px 28px;font-size:1.14rem;line-height:1.65}
 .statement p + p{margin-top:18px}
 
-/* contact */
 #contact{background:var(--night);color:#fff}
 .contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:start}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -252,7 +243,7 @@ footer .brand svg{width:24px;height:24px}
       <p>Tell us what data you need, or ask us a question. We will reply by email.</p>
     </div>
     <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
-      <input type="hidden" name="access_key" value="8b6d35a7-7efb-4cbe-8130-c16fcfa9913d">
+      <input type="hidden" name="access_key" value="9c74c0f4-ebb2-4d6a-8bb1-6f23d2fb9ad9">
       <input type="hidden" name="subject" value="New message from the Entryx website">
       <input type="hidden" name="from_name" value="Entryx website">
       <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
