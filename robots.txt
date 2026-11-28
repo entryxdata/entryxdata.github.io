@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kareemkobaby.github.io/Entryx/sitemap.xml
